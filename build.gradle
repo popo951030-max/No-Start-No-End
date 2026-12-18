@@ -1,0 +1,205 @@
+buildscript {
+    repositories {
+        maven { name = 'sponge'; url = 'https://repo.spongepowered.org/repository/maven-public/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
+    }
+}
+
+plugins { id 'java'; id 'net.minecraftforge.gradle' version '[6.0,6.2)' }
+apply plugin: 'org.spongepowered.mixin'
+
+version = '1.0.0-r39'
+group = 'cn.blockforge.wushiwuzhong'
+base { archivesName = 'wushiwuzhong' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+minecraft { mappings channel: 'official', version: '1.20.1' }
+
+mixin {
+    add sourceSets.main, 'wushiwuzhong.refmap.json'
+    config 'wushiwuzhong.mixins.json'
+    config 'wushiwuzhong_guard.mixins.json'
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.23'
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    compileOnly 'org.spongepowered:mixin:0.8.5'
+    compileOnly 'net.java.dev.jna:jna:5.12.1'
+    compileOnly 'org.ow2.asm:asm:9.9.1'
+    compileOnly 'org.ow2.asm:asm-tree:9.9.1'
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+processResources {
+    def props = [mod_id: 'wushiwuzhong', mod_name: '无始无终', mod_version: project.version,
+                 minecraft_version: '1.20.1', forge_version: '47.4.23']
+    inputs.properties props
+    filteringCharset = 'UTF-8'
+    filesMatching('META-INF/mods.toml') { expand props }
+}
+
+jar {
+    manifest {
+        attributes(
+                'MixinConfigs': 'wushiwuzhong.mixins.json,wushiwuzhong_guard.mixins.json',
+                'Automatic-Module-Name': 'cn.blockforge.wushiwuzhong',
+                'Specification-Title': 'wushiwuzhong',
+                'Specification-Vendor': 'blockforge',
+                'Specification-Version': '1',
+                'Implementation-Title': project.name,
+                'Implementation-Version': project.jar.archiveVersion,
+                'Implementation-Vendor': 'blockforge'
+        )
+    }
+    finalizedBy 'reobfJar'
+}
+
+// Mixin refmap generator (official mappings -> srg names from tsrg2).
+tasks.register('generateMixinRefmap') {
+    dependsOn 'createMcpToSrg'
+    def tsrgFile = file("${project.buildDir}/createMcpToSrg/output.tsrg")
+    def mixinSrcDir = file('src/main/java/cn/blockForge/wushiwuzhong/mixin')
+    def outFile = file("${project.buildDir}/resources/main/wushiwuzhong_guard.refmap.json")
+    inputs.file(tsrgFile)
+    outputs.file(outFile)
+    doLast {
+        def members = [:]
+        String current = null
+        tsrgFile.eachLine('UTF-8') { raw ->
+            if (raw == null || raw.isEmpty() || raw.startsWith('tsrg2')) {
+                return
+            }
+            if (raw.startsWith('\t\t')) {
+                return
+            }
+            if (raw.startsWith('\t')) {
+                def line = raw.trim()
+                if (line.startsWith('static')) {
+                    return
+                }
+                def sp = line.indexOf(' ')
+                if (sp < 0) {
+                    return
+                }
+                def first = line.substring(0, sp)
+                def rest = line.substring(sp + 1).trim()
+                def cur = members[current]
+                if (cur == null) {
+                    return
+                }
+                def rs = rest.split(' ')
+                if (rs.length >= 2) {
+                    cur[first + ' ' + rs[0]] = rs[1]
+                } else {
+                    cur[first] = rs[0]
+                }
+                return
+            }
+            def sp = raw.indexOf(' ')
+            current = sp < 0 ? raw : raw.substring(0, sp)
+            members[current] = [:]
+        }
+
+        def targets = [
+                'WswzGuardEntityGateMixin' : 'net/minecraft/server/level/ServerLevel',
+                'WswzGuardServerTickMixin' : 'net/minecraft/server/MinecraftServer',
+                'WswzGuardLookupAddMixin'  : 'net/minecraft/world/level/entity/EntityLookup',
+                'WswzGuardDefenseMixin'    : 'net/minecraft/world/entity/LivingEntity',
+                'WswzGuardRemovalMixin'   : 'net/minecraft/world/entity/Entity',
+                'WswzGuardGameRendererMixin': 'net/minecraft/client/renderer/GameRenderer',
+                'WswzGuardDeathScreenMixin': 'net/minecraft/client/gui/screens/DeathScreen',
+                'WswzGuardGuiShieldMixin'  : 'net/minecraft/client/gui/Gui',
+                'WswzGuardEntityLookupRemoveMixin' : 'net/minecraft/world/level/entity/EntityLookup',
+                'WswzGuardEntitySectionMixin' : 'net/minecraft/world/level/entity/EntitySection',
+                'WswzGuardPersistentManagerMixin' : 'net/minecraft/world/level/entity/PersistentEntitySectionManager',
+                'WswzGuardPersistentCallbackMixin' : 'net/minecraft/world/level/entity/PersistentEntitySectionManager$Callback',
+                'WswzGuardChunkMapMixin' : 'net/minecraft/server/level/ChunkMap',
+                'WswzGuardServerChunkCacheMixin' : 'net/minecraft/server/level/ServerChunkCache',
+                'WswzGuardServerLevelRemoveMixin' : 'net/minecraft/server/level/ServerLevel',
+                'WswzGuardClientLevelMixin' : 'net/minecraft/client/multiplayer/ClientLevel'
+        ]
+
+        def searge = [:]
+        def mixinPrefix = 'cn/blockforge/wushiwuzhong/mixin/'
+        targets.each { mixinName, targetClass ->
+            def src = new File(mixinSrcDir, mixinName + '.java')
+            if (!src.exists()) {
+                return
+            }
+            def text = src.getText('UTF-8')
+            def cls = searge[mixinPrefix + mixinName] = [:]
+            // @Shadow 字段映射（对 targets 字符串指向的内部类也能生成）
+            def shadowMatcher = text =~ /(?s)@Shadow\b.*?;/
+            while (shadowMatcher.find()) {
+                def sb = shadowMatcher.group()
+                def fm = sb =~ /\b(?:private|protected|public)\s+(?:(?:static|final)\s+)*[\w.$<>?]+\s+(\w+)\s*;/
+                if (fm.find()) {
+                    def fname = fm.group(1)
+                    def srgField = members[targetClass]?.get(fname)
+                    if (srgField != null) {
+                        cls[fname] = 'L' + targetClass + ';' + srgField
+                    }
+                }
+            }
+            def blockMatcher = text =~ /(?s)@Inject\(.*?\)\s*\n\s*(?:private|protected|public)/
+            while (blockMatcher.find()) {
+                def block = blockMatcher.group()
+                if (block.contains('remap = false')) {
+                    continue
+                }
+                def methodMatcher = block =~ /method\s*=\s*"([^"]+)"/
+                while (methodMatcher.find()) {
+                    def sig = methodMatcher.group(1)
+                    def paren = sig.indexOf('(')
+                    if (paren >= 0) {
+                        def name = sig.substring(0, paren)
+                        def desc = sig.substring(paren)
+                        def srgName = members[targetClass]?.get(name + ' ' + desc)
+                        if (srgName != null) {
+                            cls[sig] = 'L' + targetClass + ';' + srgName + desc
+                        }
+                    } else {
+                        def cands = members[targetClass]?.findAll { k, v -> k.startsWith(sig + ' ') }
+                        if (cands != null && cands.size() == 1) {
+                            def key = cands.keySet().iterator().next()
+                            def desc = key.substring(key.indexOf(' ') + 1)
+                            cls[sig] = 'L' + targetClass + ';' + cands[key] + desc
+                        }
+                    }
+                }
+                def targetMatcher = block =~ /target\s*=\s*"([^"]+)"/
+                while (targetMatcher.find()) {
+                    def t = targetMatcher.group(1)
+                    def semi = t.indexOf(';')
+                    if (!t.startsWith('L') || semi < 0) {
+                        continue
+                    }
+                    def tClass = t.substring(1, semi)
+                    def rest = t.substring(semi + 1)
+                    def tp = rest.indexOf('(')
+                    if (tp < 0) {
+                        continue
+                    }
+                    def name = rest.substring(0, tp)
+                    def desc = rest.substring(tp)
+                    def srgName = members[tClass]?.get(name + ' ' + desc)
+                    if (srgName != null) {
+                        cls[t] = 'L' + tClass + ';' + srgName + desc
+                    }
+                }
+            }
+        }
+
+        def refmap = [mappings: searge, data: [searge: searge]]
+        outFile.parentFile.mkdirs()
+        outFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(refmap))
+        println "Mixin refmap generated: ${outFile}"
+    }
+}
+tasks.named('jar') {
+    dependsOn 'generateMixinRefmap'
+}

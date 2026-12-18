@@ -1,0 +1,106 @@
+{
+  "mappings": {
+    "cn/blockforge/wushiwuzhong/mixin/EntityLookupMixin": {
+      "add": "Lnet/minecraft/world/level/entity/EntityLookup;m_156814_(Lnet/minecraft/world/level/entity/EntityAccess;)V",
+      "remove": "Lnet/minecraft/world/level/entity/EntityLookup;m_156822_(Lnet/minecraft/world/level/entity/EntityAccess;)V"
+    },
+    "cn/blockforge/wushiwuzhong/mixin/LivingEntityMixin": {
+      "hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+      "isAlive()Z": "Lnet/minecraft/world/entity/LivingEntity;m_6084_()Z",
+      "setHealth(F)V": "Lnet/minecraft/world/entity/LivingEntity;m_21153_(F)V",
+      "getHealth()F": "Lnet/minecraft/world/entity/LivingEntity;m_21223_()F",
+      "isDeadOrDying()Z": "Lnet/minecraft/world/entity/LivingEntity;m_21224_()Z",
+      "die(Lnet/minecraft/world/damagesource/DamageSource;)V": "Lnet/minecraft/world/entity/LivingEntity;m_6667_(Lnet/minecraft/world/damagesource/DamageSource;)V",
+      "Lnet/minecraft/world/entity/LivingEntity;isInvulnerableTo(Lnet/minecraft/world/damagesource/DamageSource;)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6673_(Lnet/minecraft/world/damagesource/DamageSource;)Z",
+      "kill()V": "Lnet/minecraft/world/entity/LivingEntity;m_6074_()V",
+      "tick()V": "Lnet/minecraft/world/entity/LivingEntity;m_8119_()V",
+      "actuallyHurt(Lnet/minecraft/world/damagesource/DamageSource;F)V": "Lnet/minecraft/world/entity/LivingEntity;m_6475_(Lnet/minecraft/world/damagesource/DamageSource;F)V"
+    },
+    "cn/blockforge/wushiwuzhong/mixin/EntityMixin": {
+      "setRemoved(Lnet/minecraft/world/entity/Entity$RemovalReason;)V": "Lnet/minecraft/world/entity/Entity;m_142467_(Lnet/minecraft/world/entity/Entity$RemovalReason;)V",
+      "remove(Lnet/minecraft/world/entity/Entity$RemovalReason;)V": "Lnet/minecraft/world/entity/Entity;m_142687_(Lnet/minecraft/world/entity/Entity$RemovalReason;)V"
+    },
+    "cn/blockforge/wushiwuzhong/mixin/ItemStackGuardMixin": {
+      "getDamageValue": "Lnet/minecraft/world/item/ItemStack;m_41773_()I",
+      "hurtAndBreak(ILnet/minecraft/world/entity/LivingEntity;Ljava/util/function/Consumer;)V": "Lnet/minecraft/world/item/ItemStack;m_41622_(ILnet/minecraft/world/entity/LivingEntity;Ljava/util/function/Consumer;)V",
+      "setDamageValue": "Lnet/minecraft/world/item/ItemStack;m_41721_(I)V"
+    },
+    "cn/blockforge/wushiwuzhong/mixin/DeathScreenMixin": {
+      "render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V": "Lnet/minecraft/client/gui/screens/DeathScreen;m_88315_(Lnet/minecraft/client/gui/GuiGraphics;IIF)V"
+    },
+    "cn/blockforge/wushiwuzhong/mixin/LivingEntityAccess": {
+      "dropAllDeathLoot": "m_6668_(Lnet/minecraft/world/damagesource/DamageSource;)V",
+      "dead": "f_20890_:Z"
+    },
+    "cn/blockforge/wushiwuzhong/mixin/ServerInteractMixin": {
+      "handleInteract(Lnet/minecraft/network/protocol/game/ServerboundInteractPacket;)V": "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;m_6946_(Lnet/minecraft/network/protocol/game/ServerboundInteractPacket;)V"
+    },
+    "cn/blockforge/wushiwuzhong/mixin/PlayerAttackMixin": {
+      "attack(Lnet/minecraft/world/entity/Entity;)V": "Lnet/minecraft/world/entity/player/Player;m_5706_(Lnet/minecraft/world/entity/Entity;)V"
+    },
+    "cn/blockforge/wushiwuzhong/mixin/ServerTickMixin": {
+      "tickServer(Ljava/util/function/BooleanSupplier;)V": "Lnet/minecraft/server/MinecraftServer;m_5705_(Ljava/util/function/BooleanSupplier;)V"
+    },
+    "cn/blockforge/wushiwuzhong/mixin/SynchedEntityDataMixin": {
+      "set(Lnet/minecraft/network/syncher/EntityDataAccessor;Ljava/lang/Object;Z)V": "Lnet/minecraft/network/syncher/SynchedEntityData;m_276349_(Lnet/minecraft/network/syncher/EntityDataAccessor;Ljava/lang/Object;Z)V"
+    },
+    "cn/blockforge/wushiwuzhong/mixin/ServerPlayerMixin": {
+      "die": "Lnet/minecraft/server/level/ServerPlayer;m_6667_(Lnet/minecraft/world/damagesource/DamageSource;)V",
+      "isInvulnerableTo": "Lnet/minecraft/server/level/ServerPlayer;m_6673_(Lnet/minecraft/world/damagesource/DamageSource;)Z",
+      "hurt": "Lnet/minecraft/server/level/ServerPlayer;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    }
+  },
+  "data": {
+    "searge": {
+      "cn/blockforge/wushiwuzhong/mixin/EntityLookupMixin": {
+        "add": "Lnet/minecraft/world/level/entity/EntityLookup;m_156814_(Lnet/minecraft/world/level/entity/EntityAccess;)V",
+        "remove": "Lnet/minecraft/world/level/entity/EntityLookup;m_156822_(Lnet/minecraft/world/level/entity/EntityAccess;)V"
+      },
+      "cn/blockforge/wushiwuzhong/mixin/LivingEntityMixin": {
+        "hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+        "isAlive()Z": "Lnet/minecraft/world/entity/LivingEntity;m_6084_()Z",
+        "setHealth(F)V": "Lnet/minecraft/world/entity/LivingEntity;m_21153_(F)V",
+        "getHealth()F": "Lnet/minecraft/world/entity/LivingEntity;m_21223_()F",
+        "isDeadOrDying()Z": "Lnet/minecraft/world/entity/LivingEntity;m_21224_()Z",
+        "die(Lnet/minecraft/world/damagesource/DamageSource;)V": "Lnet/minecraft/world/entity/LivingEntity;m_6667_(Lnet/minecraft/world/damagesource/DamageSource;)V",
+        "Lnet/minecraft/world/entity/LivingEntity;isInvulnerableTo(Lnet/minecraft/world/damagesource/DamageSource;)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6673_(Lnet/minecraft/world/damagesource/DamageSource;)Z",
+        "kill()V": "Lnet/minecraft/world/entity/LivingEntity;m_6074_()V",
+        "tick()V": "Lnet/minecraft/world/entity/LivingEntity;m_8119_()V",
+        "actuallyHurt(Lnet/minecraft/world/damagesource/DamageSource;F)V": "Lnet/minecraft/world/entity/LivingEntity;m_6475_(Lnet/minecraft/world/damagesource/DamageSource;F)V"
+      },
+      "cn/blockforge/wushiwuzhong/mixin/EntityMixin": {
+        "setRemoved(Lnet/minecraft/world/entity/Entity$RemovalReason;)V": "Lnet/minecraft/world/entity/Entity;m_142467_(Lnet/minecraft/world/entity/Entity$RemovalReason;)V",
+        "remove(Lnet/minecraft/world/entity/Entity$RemovalReason;)V": "Lnet/minecraft/world/entity/Entity;m_142687_(Lnet/minecraft/world/entity/Entity$RemovalReason;)V"
+      },
+      "cn/blockforge/wushiwuzhong/mixin/ItemStackGuardMixin": {
+        "getDamageValue": "Lnet/minecraft/world/item/ItemStack;m_41773_()I",
+        "hurtAndBreak(ILnet/minecraft/world/entity/LivingEntity;Ljava/util/function/Consumer;)V": "Lnet/minecraft/world/item/ItemStack;m_41622_(ILnet/minecraft/world/entity/LivingEntity;Ljava/util/function/Consumer;)V",
+        "setDamageValue": "Lnet/minecraft/world/item/ItemStack;m_41721_(I)V"
+      },
+      "cn/blockforge/wushiwuzhong/mixin/DeathScreenMixin": {
+        "render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V": "Lnet/minecraft/client/gui/screens/DeathScreen;m_88315_(Lnet/minecraft/client/gui/GuiGraphics;IIF)V"
+      },
+      "cn/blockforge/wushiwuzhong/mixin/LivingEntityAccess": {
+        "dropAllDeathLoot": "m_6668_(Lnet/minecraft/world/damagesource/DamageSource;)V",
+        "dead": "f_20890_:Z"
+      },
+      "cn/blockforge/wushiwuzhong/mixin/ServerInteractMixin": {
+        "handleInteract(Lnet/minecraft/network/protocol/game/ServerboundInteractPacket;)V": "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;m_6946_(Lnet/minecraft/network/protocol/game/ServerboundInteractPacket;)V"
+      },
+      "cn/blockforge/wushiwuzhong/mixin/PlayerAttackMixin": {
+        "attack(Lnet/minecraft/world/entity/Entity;)V": "Lnet/minecraft/world/entity/player/Player;m_5706_(Lnet/minecraft/world/entity/Entity;)V"
+      },
+      "cn/blockforge/wushiwuzhong/mixin/ServerTickMixin": {
+        "tickServer(Ljava/util/function/BooleanSupplier;)V": "Lnet/minecraft/server/MinecraftServer;m_5705_(Ljava/util/function/BooleanSupplier;)V"
+      },
+      "cn/blockforge/wushiwuzhong/mixin/SynchedEntityDataMixin": {
+        "set(Lnet/minecraft/network/syncher/EntityDataAccessor;Ljava/lang/Object;Z)V": "Lnet/minecraft/network/syncher/SynchedEntityData;m_276349_(Lnet/minecraft/network/syncher/EntityDataAccessor;Ljava/lang/Object;Z)V"
+      },
+      "cn/blockforge/wushiwuzhong/mixin/ServerPlayerMixin": {
+        "die": "Lnet/minecraft/server/level/ServerPlayer;m_6667_(Lnet/minecraft/world/damagesource/DamageSource;)V",
+        "isInvulnerableTo": "Lnet/minecraft/server/level/ServerPlayer;m_6673_(Lnet/minecraft/world/damagesource/DamageSource;)Z",
+        "hurt": "Lnet/minecraft/server/level/ServerPlayer;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      }
+    }
+  }
+}

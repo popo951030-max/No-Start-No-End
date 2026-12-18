@@ -1,0 +1,22 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+[[mods]]
+modId="wushiwuzhong"
+version="1.0.0-r23"
+displayName="无始无终"
+authors="AutoMods"
+description='''无始无终：一把没有起点也没有终点的虚空之剑。
+持有者百害不侵，万物一触即碎，右键长按涤荡四方妖邪。'''
+[[dependencies.wushiwuzhong]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.23,)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.wushiwuzhong]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="NONE"
+side="BOTH"

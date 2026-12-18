@@ -1,0 +1,25 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "cn.blockforge.wushiwuzhong.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "wushiwuzhong.refmap.json",
+  "mixins": [
+    "EntityLookupMixin",
+    "EntityMixin",
+    "ItemStackGuardMixin",
+    "LivingEntityAccess",
+    "LivingEntityMixin",
+    "PlayerAttackMixin",
+    "ServerInteractMixin",
+    "ServerPlayerMixin",
+    "ServerTickMixin",
+    "SynchedEntityDataMixin"
+  ],
+  "client": [
+    "DeathScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

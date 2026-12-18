@@ -1,0 +1,18 @@
+[14:53:42] [main/INFO]: Writing debug log file accesstransform.log
+[14:53:42] [main/ERROR]: Option Parsing Error
+java.nio.file.InvalidPathException: Illegal char <?> at index 25: C:\Users\baby4\Downloads\?始??\build\_atJar_8\parent_at.cfg
+	at sun.nio.fs.WindowsPathParser.normalize(WindowsPathParser.java:182) ~[?:?]
+	at sun.nio.fs.WindowsPathParser.parse(WindowsPathParser.java:153) ~[?:?]
+	at sun.nio.fs.WindowsPathParser.parse(WindowsPathParser.java:77) ~[?:?]
+	at sun.nio.fs.WindowsPath.parse(WindowsPath.java:92) ~[?:?]
+	at sun.nio.fs.WindowsFileSystem.getPath(WindowsFileSystem.java:232) ~[?:?]
+	at java.nio.file.Path.of(Path.java:147) ~[?:?]
+	at java.nio.file.Paths.get(Paths.java:69) ~[?:?]
+	at net.minecraftforge.accesstransformer.shadow.joptsimple.util.PathConverter.convert(PathConverter.java:23) ~[accesstransformers-8.2.14-fatjar.jar:?]
+	at net.minecraftforge.accesstransformer.shadow.joptsimple.util.PathConverter.convert(PathConverter.java:14) ~[accesstransformers-8.2.14-fatjar.jar:?]
+	at net.minecraftforge.accesstransformer.shadow.joptsimple.internal.Reflection.convertWith(Reflection.java:124) ~[accesstransformers-8.2.14-fatjar.jar:?]
+	at net.minecraftforge.accesstransformer.shadow.joptsimple.AbstractOptionSpec.convertWith(AbstractOptionSpec.java:90) ~[accesstransformers-8.2.14-fatjar.jar:?]
+	at net.minecraftforge.accesstransformer.shadow.joptsimple.ArgumentAcceptingOptionSpec.convert(ArgumentAcceptingOptionSpec.java:277) ~[accesstransformers-8.2.14-fatjar.jar:?]
+	at net.minecraftforge.accesstransformer.shadow.joptsimple.OptionSet.valuesOf(OptionSet.java:223) ~[accesstransformers-8.2.14-fatjar.jar:?]
+	at net.minecraftforge.accesstransformer.shadow.joptsimple.AbstractOptionSpec.values(AbstractOptionSpec.java:62) ~[accesstransformers-8.2.14-fatjar.jar:?]
+	at net.minecraftforge.accesstransformer.TransformerProcessor.main(TransformerProcessor.java:75) ~[accesstransformers-8.2.14-fatjar.jar:8.2.14]
