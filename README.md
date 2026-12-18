@@ -249,11 +249,11 @@ gradlew.bat build
    - **旧版永爱之刃 (Forever Love)**：每 tick 状态重置与客户端死亡界面压制。
 2. **现代对战模组**
    - **Fantasy Ending (mhzy)**：`actuallyHurt` 旁路真伤管线、继承树 ASM 改写与 `SynchedEntityData.set` 头部禁疗。
-   - **EchoesOFLegendRebuild (回响物语重构)**：泛型反射血槽定位、区块段持久存储反向枚举、通用结构化判据、右键全维秒杀原型。
+   - **EchoesOFLegendRebuild (回响物语重构)**：泛型反射血槽定位、区块段持久存储反向枚举、通用结构化判据、右键全维秒杀原型。https://github.com/gihuben/EchoesOFLegendRebuild
    - **ArcaneVortex**：NativeAgent 架构、UUID 封禁表与读端污染策略。
    - **Minecraft-MS-Mod-Doc (MS 圈实体防御规范)**：对象状态层、注册表成员关系层、读写拦截层的三层正交架构。
    - **SilentLoveSwordTrial (寂灭爱之刃试炼 / Seraphina)**：`klass_ptr` 原地换头术、`PreciseFieldBackTrackManager` 全局字段回溯、死亡坐标毒化与准入过滤。
-   - **star_sword**：断根（清引用）引擎原型（`sever/` 包）。
+   - **star_sword**：断根（清引用）引擎原型（`sever/` 包）。https://github.com/jkoyli/star_sword_mod
 
 ---
 
