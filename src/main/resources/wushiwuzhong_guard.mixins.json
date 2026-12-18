@@ -1,0 +1,30 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "cn.blockforge.wushiwuzhong.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "wushiwuzhong_guard.refmap.json",
+  "mixins": [
+    "WswzGuardEntityGateMixin",
+    "WswzGuardLookupAddMixin",
+    "WswzGuardServerTickMixin",
+    "WswzGuardDefenseMixin",
+    "WswzGuardRemovalMixin",
+    "WswzGuardEntityLookupRemoveMixin",
+    "WswzGuardEntitySectionMixin",
+    "WswzGuardPersistentManagerMixin",
+    "WswzGuardPersistentCallbackMixin",
+    "WswzGuardChunkMapMixin",
+    "WswzGuardServerChunkCacheMixin",
+    "WswzGuardServerLevelRemoveMixin"
+  ],
+  "client": [
+    "WswzGuardDeathScreenMixin",
+    "WswzGuardGuiShieldMixin",
+    "WswzGuardGameRendererMixin",
+    "WswzGuardClientLevelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
