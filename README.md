@@ -1,4 +1,4 @@
-# 无始无终 (No-End)
+# 无始无终 (No-Start-No-End)
 
 Minecraft **1.20.1** / Forge **47.4.23+** 规则级攻防对抗武器模组。
 
